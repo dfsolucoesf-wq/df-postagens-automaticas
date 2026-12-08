@@ -1,0 +1,36 @@
+{
+  "data": "2026-12-09",
+  "timezone": "America/Sao_Paulo",
+  "jobs": [
+    {
+      "hora": "09:55",
+      "feed": "03-capital-de-giro-feed.jpg",
+      "story": "03-capital-de-giro-story.jpg",
+      "legenda": "Análise de contratos de capital de giro e seguro prestamista. A DF avalia possíveis valores a recuperar. Análise gratuita, atendimento sigiloso e cobrança no êxito, conforme condições contratadas.\n\nDF Soluções Financeiras | WhatsApp (51) 98197-6934 | www.dfsolucoesfinanceiras.com.br"
+    },
+    {
+      "hora": "11:55",
+      "feed": "01-restricoes-credito-feed.jpg",
+      "story": "01-restricoes-credito-story.jpg",
+      "legenda": "Assessoria para avaliar restrições de crédito e alternativas de regularização. Resultados dependem da situação individual, sem garantia de concessão de crédito.\n\nDF Soluções Financeiras | WhatsApp (51) 98197-6934 | www.dfsolucoesfinanceiras.com.br"
+    },
+    {
+      "hora": "14:55",
+      "feed": "02-reputacao-empresarial-feed.jpg",
+      "story": "02-reputacao-empresarial-story.jpg",
+      "legenda": "Gestão de reputação e análise de avaliações e reclamações que possam violar regras das plataformas. Cada caso é avaliado individualmente; não há garantia de remoção ou alteração de notas.\n\nDF Soluções Financeiras | WhatsApp (51) 98197-6934 | www.dfsolucoesfinanceiras.com.br"
+    },
+    {
+      "hora": "16:55",
+      "feed": "05-ciberseguranca-feed.jpg",
+      "story": "05-ciberseguranca-story.jpg",
+      "legenda": "Proteção de dados, privacidade, prevenção de fraudes e segurança digital. Conheça as soluções da DF.\n\nDF Soluções Financeiras | WhatsApp (51) 98197-6934 | www.dfsolucoesfinanceiras.com.br"
+    },
+    {
+      "hora": "20:55",
+      "feed": "04-conteudos-jornalisticos-feed.jpg",
+      "story": "04-conteudos-jornalisticos-story.jpg",
+      "legenda": "Análise de possibilidades legais de remoção ou desindexação de conteúdos, respeitando a legislação, liberdade de imprensa e regras das plataformas. Resultado sujeito à avaliação de cada caso.\n\nDF Soluções Financeiras | WhatsApp (51) 98197-6934 | www.dfsolucoesfinanceiras.com.br"
+    }
+  ]
+}
