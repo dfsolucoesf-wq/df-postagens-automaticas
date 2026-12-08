@@ -1,4 +1,3 @@
-import os
 import html
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -24,19 +23,7 @@ def reais(value):
     return "R$ " + f"{float(value):,.2f}".translate(str.maketrans(",.", ".,"))
 
 def clima():
-    # Open-Meteo commercial endpoint when licensed key is configured.
-    key = os.getenv("OPEN_METEO_API_KEY")
-    if key:
-        try:
-            d = get("https://customer-api.open-meteo.com/v1/forecast", {
-                "latitude": -30.0346, "longitude": -51.2177,
-                "current": "temperature_2m", "timezone": "America/Sao_Paulo",
-                "apikey": key
-            })["current"]
-            return f"{d['temperature_2m']:.0f} °C", "Estimativa | Open-Meteo (CC BY 4.0)"
-        except Exception:
-            print("Open-Meteo indisponível; usando fonte alternativa.")
-    # Free alternative licensed for commercial use, with attribution.
+    # MET Norway: previsão de temperatura com atribuição.
     d = get("https://api.met.no/weatherapi/locationforecast/2.0/compact",
             {"lat": -30.0346, "lon": -51.2177})
     t = d["properties"]["timeseries"][0]
@@ -61,8 +48,7 @@ def noticia():
     title = " ".join(html.unescape(item.title).split())
     date = item.get("published_parsed")
     source = "Agência Brasil" + (f" | {date.tm_mday:02d}/{date.tm_mon:02d}/{date.tm_year}" if date else "")
-    print("Notícia:", item.get("link", ""))
-    return title, source
+    return title, source, item.get("link", "")
 
 def safe(func, source):
     try:
@@ -110,7 +96,11 @@ def main():
     weather = safe(clima, "Clima")
     usd = safe(dolar, "Frankfurter")
     btc = safe(bitcoin, "Mercado Bitcoin")
-    headline, source = safe(noticia, "Agência Brasil")
+    try:
+        headline, source, link = noticia()
+    except Exception as e:
+        print(f"Agência Brasil: {type(e).__name__}")
+        headline, source, link = "Indisponível", "Agência Brasil | Falha na consulta", ""
     if all(x[0] == "Indisponível" for x in (weather,usd,btc)) and headline == "Indisponível":
         raise RuntimeError("Todas as fontes falharam; imagem anterior preservada.")
     image = Image.new("RGB", (1080,1350), "#101010")
@@ -134,7 +124,17 @@ def main():
     center(draw, 1270, "www.dfsolucoesfinanceiras.com.br", 26)
     OUT.mkdir(exist_ok=True)
     image.save(OUT / "boletim-atual.png")
-    print("Imagem gerada: imagens/boletim-atual.png")
+    image.save(OUT / "boletim-atual.jpg", quality=95, optimize=True)
+    (OUT / "legenda.txt").write_text(
+        f"Boletim DF | {NOW:%d/%m/%Y %H:%M} (Brasília)\n\n"
+        f"Porto Alegre: {weather[0]} ({weather[1]})\n"
+        f"Dólar: {usd[0]} ({usd[1]})\n"
+        f"Bitcoin: {btc[0]} ({btc[1]})\n"
+        f"Notícia: {headline}\n{source}\n{link}\n\n"
+        "Cotações indicativas, sujeitas a alterações.\n"
+        "DF Soluções Financeiras | Sua parceira em todas as horas.\n"
+        "www.dfsolucoesfinanceiras.com.br\n", encoding="utf-8")
+    print("Imagem e legenda geradas em imagens/")
 
 if __name__ == "__main__":
     main()
