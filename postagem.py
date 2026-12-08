@@ -161,7 +161,66 @@ def gerar_story(weather, usd, btc, headline, source):
         "titulo":title,"texto":body,"fonte":attribution,"pronto":ready
     },ensure_ascii=False),encoding="utf-8")
 
+def gerar_reflexao():
+    """Gera uma arte diária independente das APIs financeiras."""
+    OUT.mkdir(exist_ok=True)
+    phrases = [
+        "Quando escolhemos cuidar uns dos outros, damos um novo sentido à vida.",
+        "A bondade que oferecemos hoje pode transformar o amanhã de alguém.",
+        "A paz começa quando escolhemos ouvir com respeito.",
+        "A verdadeira grandeza está em estender a mão a quem precisa.",
+        "Que a esperança nos inspire a fazer o bem todos os dias.",
+        "O respeito às diferenças torna o mundo mais humano.",
+        "Pequenos gestos de solidariedade podem iluminar grandes caminhos.",
+        "Valorize a vida e faça da gentileza uma escolha diária.",
+        "A fraternidade floresce quando ninguém precisa caminhar sozinho.",
+        "Que nossas palavras tragam acolhimento e nossas atitudes tragam paz.",
+        "Mesmo em dias difíceis, podemos ser uma presença de esperança.",
+        "Ajudar o próximo é reconhecer o valor de cada vida.",
+        "Cultive a gratidão, compartilhe a esperança e escolha a paz.",
+        "Um gesto de carinho pode ser o melhor presente do dia.",
+        "Que o bem que fazemos seja maior do que nossas diferenças.",
+        "Cuidar de alguém também é uma forma de construir um futuro melhor.",
+        "A empatia transforma encontros em oportunidades de fazer o bem.",
+        "Uma comunidade se fortalece quando cada pessoa importa.",
+        "A vida ganha sentido quando compartilhamos o que temos de melhor.",
+        "Seja uma voz de respeito e uma presença de serenidade.",
+        "A esperança se renova em cada gesto de generosidade.",
+        "O mundo precisa de mais mãos estendidas e menos julgamentos.",
+        "A paz se constrói com paciência, respeito e compreensão.",
+        "Que ninguém deixe de acreditar no valor de sua própria vida.",
+        "O amor ao próximo começa nas pequenas escolhas de cada dia.",
+        "A solidariedade faz nascer possibilidades onde havia dificuldades.",
+        "Celebre a vida e acolha quem precisa de companhia.",
+        "A verdadeira riqueza também está na bondade que compartilhamos.",
+        "Escutar com atenção é uma maneira de oferecer cuidado.",
+        "Que a gentileza seja o caminho e a fraternidade seja o destino.",
+        "Quando caminhamos juntos, a esperança encontra novos caminhos.",
+    ]
+    start = datetime(2026, 12, 8, tzinfo=TZ).date()
+    phrase = phrases[(NOW.date() - start).days % len(phrases)]
+    caption = (f"Reflexão DF | {NOW:%d/%m/%Y}\\n\\n{phrase}\\n\\n"
+               "Que possamos cultivar a bondade, a fraternidade e a paz. "
+               "#Solidariedade #Fraternidade #Paz #AmorAoPróximo").replace("\\n", "\n")
+    im = Image.new("RGB", (1080,1350), "#F5EFE3")
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((45,45,1035,1305), radius=35, outline="#B58C52", width=4)
+    center(d, 150, "REFLEXÃO DO DIA", 38, "#94764B", True)
+    center(d, 220, NOW.strftime("%d/%m/%Y"), 27, "#94764B")
+    lines = wrap(d, phrase, font(57,True), 830, 7)
+    y = 660 - len(lines)*72//2
+    for i, line in enumerate(lines):
+        center(d, y+i*72, line, 57, "#354A39", True)
+    d.line((250,1080,830,1080), fill="#D6C39D", width=3)
+    center(d, 1135, "DF SOLUÇÕES FINANCEIRAS", 33, "#94764B", True)
+    im.save(OUT / "reflexao-atual.jpg", quality=94, optimize=True)
+    (OUT / "reflexao.json").write_text(json.dumps({
+        "edicao": NOW.date().isoformat(), "legenda": caption, "pronto": True
+    }, ensure_ascii=False), encoding="utf-8")
+
+
 def main():
+    gerar_reflexao()
     weather = safe(clima, "Clima")
     usd = safe(dolar, "Frankfurter")
     btc = safe(bitcoin, "Mercado Bitcoin")
