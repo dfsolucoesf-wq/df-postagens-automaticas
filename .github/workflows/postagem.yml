@@ -2,7 +2,7 @@ name: Boletins automaticos DF
 
 on:
   schedule:
-    - cron: '0 8,12,18,22 * * *'
+    - cron: '0 7-22 * * *'
       timezone: 'America/Sao_Paulo'
   workflow_dispatch:
   push:
@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add imagens/boletim-atual.png imagens/boletim-atual.jpg imagens/legenda.txt
+          git add imagens/
           if git diff --cached --quiet; then
             echo "Nenhuma alteracao"
           else
