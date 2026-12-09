@@ -282,7 +282,10 @@ def gerar_campanha_df():
 
 
 def main():
-    gerar_campanha_df()
+    try:
+        gerar_campanha_df()
+    except Exception as e:
+        print(f"Campanha independente falhou: {type(e).__name__}: {e}")
     gerar_reflexao()
     weather = safe(clima, "Clima")
     usd = safe(dolar, "Frankfurter")
